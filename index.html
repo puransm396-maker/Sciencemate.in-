@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ScienceMate – Free Notes. Smarter Learning.</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0f1f3d;--blue:#1769ff;--green:#14a37f;--purple:#6d4aff;--bg:#fff;--ink:#0f1f3d;--muted:#5d6b85;--card:#fff;--panel:#f3f8ff;--line:#dbe6f8;--hero1:#e6f1ff;--hero2:#f6fbff;--sel:#fff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0a1429;--ink:#eaf1ff;--muted:#9db0d1;--card:#12213f;--panel:#0e1b36;--line:#243a63;--hero1:#10264d;--hero2:#0a1429;--sel:#12213f}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0a1429;--ink:#eaf1ff;--muted:#9db0d1;--card:#12213f;--panel:#0e1b36;--line:#243a63;--hero1:#10264d;--hero2:#0a1429;--sel:#12213f}
+*{box-sizing:border-box}html{scroll-padding-top:80px;scroll-behavior:smooth}
+body{margin:0;font-family:Poppins,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+header{background:var(--navy);color:#fff;position:sticky;top:0;z-index:20}
+.bar{max-width:1200px;margin:auto;display:flex;align-items:center;gap:24px;padding:12px 20px}
+.logo{display:flex;align-items:center;gap:10px}
+.logo svg{width:44px;height:44px}
+.logo b{font-size:26px;font-weight:700;line-height:1}
+.logo b span{color:#3d9bff}
+.logo small{display:block;font-size:12px;font-weight:400}
+nav{display:flex;gap:6px;margin-left:auto}
+nav a{padding:8px 14px;border-radius:8px;font-size:14px;font-weight:500}
+nav a.on{color:#3d9bff;box-shadow:inset 0 -3px #3d9bff;border-radius:0}
+.search{flex:0 1 290px}
+.search input{width:100%;border:0;border-radius:8px;padding:11px 14px 11px 38px;font:inherit;font-size:13px;color:#0f1f3d;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' fill='none' stroke='%230f1f3d' stroke-width='2.2' viewBox='0 0 24 24'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-4-4'/%3E%3C/svg%3E") 12px center no-repeat}
+.menu{display:none;background:none;border:0;color:#fff;font-size:26px;cursor:pointer}
+.hero{background:linear-gradient(120deg,var(--hero1),var(--hero2));overflow:hidden}
+.hero .in{max-width:1200px;margin:auto;padding:32px 20px 28px;display:grid;grid-template-columns:1.1fr .9fr;gap:20px;align-items:center}
+.pills{display:flex;gap:8px;margin-bottom:16px}
+.pills span{background:#cfe3ff;color:#0b4fd6;font-weight:600;font-size:14px;padding:6px 16px;border-radius:8px}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.15;margin:0 0 14px;font-weight:700}
+h1 em{font-style:normal;color:var(--blue);display:block}
+.hero p{font-size:18px;max-width:520px;margin:0 0 22px}
+.feat{display:flex;flex-wrap:wrap;gap:12px 26px}
+.feat div{display:flex;gap:10px;align-items:center;font-size:13px;font-weight:500;line-height:1.25}
+.ic{width:38px;height:38px;border-radius:10px;background:var(--blue);display:grid;place-items:center;flex:none}
+.ic svg{width:20px;height:20px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.books{position:relative;min-height:250px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end}
+.books .b{width:min(330px,82%);padding:11px 22px;font-weight:700;color:#fff;border-radius:6px 6px 6px 6px;box-shadow:inset -14px 0 0 #fff8,0 3px 0 #0003;font-size:17px}
+.b1{background:#2f55e8;margin-left:-8px}.b2{background:#12a05c;margin-left:12px}.b3{background:#f0b400;margin-left:-4px}.b4{background:#ee4b3b;margin-left:10px}.b5{background:#6b3fe0;margin-left:-10px}
+.cap{width:min(300px,70%);height:62px;background:#10213f;clip-path:polygon(50% 0,100% 40%,50% 80%,0 40%);margin-bottom:-6px}
+.scribble{position:absolute;right:0;top:0;font-family:'Segoe Script','Bradley Hand',cursive;color:#16306b;font-size:22px;transform:rotate(-10deg);line-height:1.1}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .scribble{color:#9fc2ff}}
+main{max-width:1200px;margin:auto;padding:16px 20px}
+.step{background:var(--panel);border-radius:16px;padding:20px;margin:16px 0}
+.sh{display:flex;gap:14px;align-items:center;margin-bottom:16px}
+.sh .ic{width:42px;height:42px;border-radius:50%}
+.sh h2{margin:0;font-size:20px}.sh p{margin:0;font-size:14px;color:var(--muted)}
+.c1 .sh{justify-content:center;text-align:left}
+.grid{display:grid;gap:16px}.g2{grid-template-columns:1fr 1fr}.g4{grid-template-columns:repeat(4,1fr)}.g5{grid-template-columns:repeat(5,1fr)}
+.opt{display:flex;align-items:center;gap:16px;background:var(--sel);border:2px solid var(--line);border-radius:12px;padding:16px 20px;cursor:pointer;font:inherit;color:inherit;text-align:left;width:100%}
+.opt .seal{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;font-size:13px;flex:none;border:4px double #fff6}
+.opt h3{margin:0;font-size:20px}.opt small{color:var(--muted);font-size:14px}
+.opt .arr{margin-left:auto;font-size:24px}
+.odisha{--c:#1769ff}.cbse{--c:#14a37f}
+.opt.odisha .seal{background:#1d3fa8}.opt.cbse .seal{background:#0f8a6a}
+.opt h3,.opt .arr{color:var(--c)}
+.opt.sel{border-color:var(--c);box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 22%,transparent)}
+.cls{padding:12px 16px}.cls .seal{width:52px;height:52px}.cls h3{font-size:16px}
+.cls.cbse.c12,.cls.odisha.c12{--c:#6d4aff}
+.cls.odisha.c12 .seal,.cls.cbse.c12 .seal{background:#5a3fd0}
+.sub{background:var(--card);border:2px solid transparent;border-radius:12px;padding:18px;cursor:pointer;font:inherit;color:inherit;text-align:left;position:relative;box-shadow:0 2px 10px #1a3a7a14}
+.sub .ic{width:62px;height:62px;border-radius:50%;margin-bottom:12px}.sub .ic svg{width:30px;height:30px}
+.sub h3{margin:0;font-size:17px}.sub small{color:var(--muted);font-size:12.5px;display:block}
+.sub .arr{position:absolute;right:16px;top:20px;color:var(--blue);font-size:22px}
+.sub.sel{border-color:var(--blue)}
+.result{display:none;margin-top:18px;background:var(--card);border:2px dashed var(--line);border-radius:12px;padding:18px}
+.result.show{display:block}
+.result h3{margin:0 0 4px;font-size:18px}.result p{margin:0 0 12px;color:var(--muted);font-size:14px}
+.chap{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.chap a{display:flex;justify-content:space-between;gap:8px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;font-size:14px;background:var(--sel)}
+.chap a span{color:var(--blue);font-weight:600;font-size:13px;white-space:nowrap}
+.strip{display:grid;grid-template-columns:repeat(4,1fr) 150px;gap:14px;background:var(--panel);border-radius:14px;padding:16px 20px;margin:16px 0 28px;align-items:center}
+.strip div{display:flex;gap:12px;align-items:center;font-size:13px}.strip b{display:block;font-size:14px}.strip small{color:var(--muted);font-size:12px}
+.strip .tag{font-family:'Segoe Script','Bradley Hand',cursive;font-size:17px;text-align:center;line-height:1.1;transform:rotate(-6deg);display:block}
+footer{background:var(--navy);color:#cfd9ee;font-size:13px}
+.fg{max-width:1200px;margin:auto;padding:28px 20px;display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr 1fr;gap:24px}
+footer h4{color:#fff;margin:0 0 10px;font-size:14px}footer li{list-style:none;margin:0 0 6px}footer ul{padding:0;margin:0}
+footer .logo b{font-size:22px;color:#fff}
+.soc{display:flex;gap:10px}.soc a{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;font-size:14px}
+.copy{border-top:1px solid #ffffff22;max-width:1200px;margin:auto;padding:14px 20px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:12px}
+@media (max-width:900px){
+.menu{display:block;margin-left:auto}.search{display:none}
+nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--navy);flex-direction:column;padding:10px 20px}
+nav.open{display:flex}nav a.on{box-shadow:none}
+.hero .in{grid-template-columns:1fr}.books{min-height:230px}
+.g4{grid-template-columns:1fr 1fr}.g5{grid-template-columns:1fr 1fr}.g2{grid-template-columns:1fr}
+.strip{grid-template-columns:1fr 1fr}.fg{grid-template-columns:1fr 1fr}}
+@media (prefers-reduced-motion:no-preference){.hero .books .b{animation:rise .6s both}.b5{animation-delay:0s!important}.b4{animation-delay:.08s!important}.b3{animation-delay:.16s!important}.b2{animation-delay:.24s!important}.b1{animation-delay:.32s!important}.cap{animation:rise .6s .4s both}}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header>
+<div class="bar">
+<a class="logo" href="#home" aria-label="ScienceMate home">
+<svg viewBox="0 0 48 48" fill="none"><path d="M4 12c8-3 14-1 20 3v26C18 37 12 36 4 38z" fill="#1d6bff"/><path d="M44 12c-8-3-14-1-20 3v26c6-4 12-5 20-3z" fill="#14a37f"/><path d="M24 30c-6 0-9-5-8-11 6 0 9 4 8 11zm0 0c6 0 9-5 8-11-6 0-9 4-8 11z" fill="#fff"/></svg>
+<span><b>Science<span>Mate</span></b><small>Free Notes. Smarter Learning.</small></span></a>
+<button class="menu" id="menu" aria-label="Menu" aria-expanded="false">☰</button>
+<nav id="nav">
+<a class="on" href="#home">Home</a><a href="#notes">Notes</a><a href="#about">About</a><a href="#contact">Contact</a>
+</nav>
+<div class="search"><input id="q" type="search" placeholder="Search subject, chapter..." aria-label="Search subject or chapter"></div>
+</div>
+</header>
+
+<section class="hero" id="home">
+<div class="in">
+<div>
+<div class="pills"><span>CHSE Odisha</span><span>CBSE</span></div>
+<h1>Your Study Partner for <em>Class 11 &amp; 12 Science</em></h1>
+<p>Get <b>free notes</b>, chapter-wise study material, important questions and more — for both <b>CBSE</b> and <b>CHSE Odisha</b>.</p>
+<div class="feat">
+<div><span class="ic"><svg viewBox="0 0 24 24"><path d="M3 5c4-1 7 0 9 2 2-2 5-3 9-2v14c-4-1-7 0-9 2-2-2-5-3-9-2z"/><path d="M12 7v14"/></svg></span>100% Free<br>Notes</div>
+<div><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 4v11m-4-4 4 4 4-4M5 20h14"/></svg></span>PDF<br>Download</div>
+<div><span class="ic"><svg viewBox="0 0 24 24"><path d="M13 3 5 14h6l-1 7 8-11h-6z"/></svg></span>Easy to<br>Access</div>
+<div><span class="ic"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></span>Mobile<br>Friendly</div>
+</div>
+</div>
+<div class="books" aria-hidden="true">
+<div class="scribble">Learn<br>Explore<br>Grow</div>
+<div class="cap"></div>
+<div class="b b1">PHYSICS</div><div class="b b2">CHEMISTRY</div><div class="b b3">BIOLOGY</div><div class="b b4">MATHEMATICS</div><div class="b b5">IT</div>
+</div>
+</div>
+</section>
+
+<main id="notes">
+<section class="step c1">
+<div class="sh"><span class="ic"><svg viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="18" rx="2"/><path d="M12 9v4"/></svg></span><div><h2>1. Select Your Board</h2><p>Choose your education board to get started.</p></div></div>
+<div class="grid g2" id="boards">
+<button class="opt odisha sel" data-board="CHSE Odisha"><span class="seal">CHSE</span><span><h3>CHSE Odisha</h3><small>+2 Science</small></span><span class="arr">›</span></button>
+<button class="opt cbse" data-board="CBSE"><span class="seal">CBSE</span><span><h3>CBSE</h3><small>Class 11 &amp; 12</small></span><span class="arr">›</span></button>
+</div>
+</section>
+
+<section class="step">
+<div class="sh" style="--x:0"><span class="ic" style="background:var(--green)"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7"/></svg></span><div><h2>2. Select Your Class</h2><p>Choose your class to view available subjects.</p></div></div>
+<div class="grid g4" id="classes"></div>
+</section>
+
+<section class="step" style="background:color-mix(in srgb,var(--purple) 7%,var(--bg))">
+<div class="sh"><span class="ic" style="background:var(--purple)"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></span><div><h2>3. Select Your Subject</h2><p>Choose a subject to explore chapter-wise notes, important questions and more.</p></div></div>
+<div class="grid g5" id="subjects"></div>
+<div class="result" id="result" aria-live="polite"></div>
+</section>
+
+<div class="strip">
+<div><span class="ic" style="width:44px;height:44px;border-radius:50%"><svg viewBox="0 0 24 24"><path d="M12 4v11m-4-4 4 4 4-4M5 20h14"/></svg></span><span><b>Download PDFs</b><small>Save notes for offline study</small></span></div>
+<div><span class="ic" style="background:var(--green);width:44px;height:44px;border-radius:50%"><svg viewBox="0 0 24 24"><path d="M7 3h10v18l-5-4-5 4z"/></svg></span><span><b>Chapter-wise Notes</b><small>Short &amp; detailed notes</small></span></div>
+<div><span class="ic" style="background:#12a5a5;width:44px;height:44px;border-radius:50%"><svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6h1M4 12h1M4 18h1"/></svg></span><span><b>Important Questions</b><small>Board &amp; exam oriented</small></span></div>
+<div><span class="ic" style="width:44px;height:44px;border-radius:50%"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/></svg></span><span><b>Mobile Friendly</b><small>Study anytime, anywhere</small></span></div>
+<span class="tag">Better<br>Notes<br>Better<br>Marks</span>
+</div>
+
+<section id="about" style="padding:8px 0 20px"><h2 style="margin:0 0 6px">About ScienceMate</h2><p style="color:var(--muted);margin:0;max-width:640px">ScienceMate gives students free, chapter-wise notes for CHSE Odisha and CBSE, Class 11 and 12 — Physics, Chemistry, Biology, Mathematics and Information Technology.</p></section>
+</main>
+
+<footer id="contact">
+<div class="fg">
+<div><div class="logo"><svg viewBox="0 0 48 48" fill="none" style="width:40px;height:40px"><path d="M4 12c8-3 14-1 20 3v26C18 37 12 36 4 38z" fill="#1d6bff"/><path d="M44 12c-8-3-14-1-20 3v26c6-4 12-5 20-3z" fill="#14a37f"/></svg><b>Science<span>Mate</span></b></div><p>Free Notes. Smarter Learning.<br><br>Helping students build a brighter future.</p></div>
+<div><h4>Quick Links</h4><ul><li><a href="#home">Home</a></li><li><a href="#notes">Notes</a></li><li><a href="#about">About Us</a></li><li><a href="#contact">Contact</a></li></ul></div>
+<div><h4>Subjects</h4><ul><li>Physics</li><li>Chemistry</li><li>Biology</li><li>Mathematics</li><li>Information Technology</li></ul></div>
+<div><h4>Boards &amp; Classes</h4><ul><li>CHSE Odisha (11 &amp; 12)</li><li>CBSE (11 &amp; 12)</li></ul></div>
+<div><h4>Follow Us</h4><div class="soc"><a style="background:#e62117" href="#" aria-label="YouTube">▶</a><a style="background:#2aa3e0" href="#" aria-label="Telegram">✈</a><a style="background:#d6249f" href="#" aria-label="Instagram">◎</a><a style="background:#2d5bd0" href="#" aria-label="Facebook">f</a></div></div>
+</div>
+<div class="copy"><span>© 2026 ScienceMate. All rights reserved.</span><span>Privacy Policy &nbsp;|&nbsp; Terms &amp; Conditions</span></div>
+</footer>
+
+<script>
+const SUBJ=[["Physics","Notes • Formulas • MCQs","#2f5be8","M12 12m-2 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0M12 3c5 0 9 4 0 9S7 3 12 3zM21 12c0 5-4 9-9 0s0-9 9 0z"],["Chemistry","Notes • Reactions • MCQs","#f4a300","M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"],["Biology","Notes • Diagrams • MCQs","#2fa760","M5 19c0-8 5-13 14-14 0 9-5 14-14 14zM5 19l7-7"],["Mathematics","Notes • Formulas • MCQs","#ee4b5f","M6 3h12v18H6zM9 7h6M9 12h1M12 12h1M15 12h0M9 16h1M12 16h1"],["Information Technology","Notes • Practicals • MCQs","#6d4aff","M4 5h16v11H4zM8 20h8M12 16v4"]];
+let board="CHSE Odisha",cls="",sub="";
+const $=id=>document.getElementById(id);
+function renderClasses(){
+ const o=board==="CHSE Odisha",k=o?"odisha":"cbse";
+ $("classes").innerHTML=[["11","1st Year"],["12","2nd Year"]].map(([n,y])=>
+ `<button class="opt cls ${k} c${n}" data-cls="${n}"><span class="seal">${o?"CHSE":"CBSE"}</span><span><h3>${board} Class ${n}</h3><small>+2 ${y}</small></span><span class="arr">›</span></button>`).join("")+
+ [["11","1st Year"],["12","2nd Year"]].map(([n,y])=>{const k2=o?"cbse":"odisha";return `<button class="opt cls ${k2} c${n}" data-cls="${n}" data-b="${o?"CBSE":"CHSE Odisha"}"><span class="seal">${o?"CBSE":"CHSE"}</span><span><h3>${o?"CBSE":"CHSE Odisha"} Class ${n}</h3><small>+2 ${y}</small></span><span class="arr">›</span></button>`}).join("");
+}
+function renderSubjects(){
+ $("subjects").innerHTML=SUBJ.map((s,i)=>`<button class="sub" data-i="${i}"><span class="arr">›</span><span class="ic" style="background:${s[2]}"><svg viewBox="0 0 24 24"><path d="${s[3]}"/></svg></span><h3>${s[0]}</h3><small>${s[1]}</small></button>`).join("");
+}
+const CH={Physics:["Physical World","Units & Measurement","Motion in a Straight Line","Motion in a Plane","Laws of Motion","Work, Energy & Power","Rotational Motion","Gravitation","Mechanical Properties of Solids","Fluids","Thermal Properties","Thermodynamics","Oscillations","Waves"],Chemistry:["Basic Concepts","Atomic Structure","Periodic Table","Chemical Bonding","Thermodynamics","Equilibrium","Redox Reactions","Organic Chemistry Basics","Hydrocarbons"],Biology:["The Living World","Biological Classification","Plant Kingdom","Animal Kingdom","Cell Structure","Cell Cycle","Photosynthesis","Respiration","Plant Growth"],Mathematics:["Sets","Relations & Functions","Trigonometric Functions","Complex Numbers","Permutations","Binomial Theorem","Sequences & Series","Straight Lines","Conic Sections","Limits & Derivatives"],"Information Technology":["Computer Basics","Operating Systems","Spreadsheets","Databases","Programming Basics","Networking","Practicals"]};
+const CHSE_P11=[["Physical World and Measurement","https://drive.google.com/file/d/1XK3JjsfdHYJ4bTZpCmx3IkmUEx1g9neZ/view?usp=drivesdk"],["Scalars and Vectors","https://drive.google.com/file/d/1N1MXTdJIL-3CHufAneNV6_nQDCRbMHvq/view?usp=drivesdk"],["Kinematics","https://drive.google.com/file/d/1jK0U8ikx4sxzjBarWV-tfmENNU-1_xiH/view?usp=drivesdk"],["Projectile Motion","https://drive.google.com/file/d/1WI97eLB0mK3_TqSl_leGc3TZjXDt1XHk/view?usp=drivesdk"],["Circular Motion","https://drive.google.com/file/d/1txF5RNm7aCOtFedZeHjrqJ0VY4yVNavt/view?usp=drivesdk"],["Laws of Motion","https://drive.google.com/file/d/1Tudn_fYmSZQg_W4O8FOiz3QHdoGNW3ZZ/view?usp=drivesdk"],["Work, Energy and Power","https://drive.google.com/file/d/1FGY__c3gWJ7GCJ7qPcSkfwcXOJrt_Pza/view?usp=drivesdk"],["Rotational Motion","https://drive.google.com/file/d/1l0K5MoB3wCI4jxKYM0usbaAaARmhrzjo/view?usp=drivesdk"],["Gravitation","https://drive.google.com/file/d/1usUaAQ1Vp3rJun0OEtdyRVWLD0rOdVNI/view?usp=drivesdk"],["Elasticity","https://drive.google.com/file/d/1Wf1J6GsTE7aHyYdferUYtr7yGeX8jRzZ/view?usp=drivesdk"],["Hydrostatics","https://drive.google.com/file/d/16tH6O33BQaSRHALvbB__uMMfgupnh1jb/view?usp=drivesdk"],["Fluid Motion","https://drive.google.com/file/d/13-DfSXk87h6BtYeCyxIvnrJX33LJGN7d/view?usp=drivesdk"],["Molecular Properties of Matter","https://drive.google.com/file/d/1BoBzC2rA7iZpRHK3z3TxUEl1WFEatrZ9/view?usp=drivesdk"],["Surface Tension","https://drive.google.com/file/d/18VGv-LviyP1QMprAvO8yz1urwdBO-sa0/view?usp=drivesdk"],["Heat Phenomena","https://drive.google.com/file/d/15zmDhpZKCFP-bxnyGc65VYFus6q_LDqA/view?usp=drivesdk"],["Heat Transfer","https://drive.google.com/file/d/1BIirfb8Nco0NisEhA1UZ49PLqA4urAMy/view?usp=drivesdk"],["Thermodynamics","https://drive.google.com/file/d/1soUmScchz19p2FcdDvMXW-6filfi5UVt/view?usp=drivesdk"],["Behaviour of Perfect Gas and Kinetic Theory","https://drive.google.com/file/d/1WWS9hMYVVuW2i5Jw53fXn6j0V-cfa0xQ/view?usp=drivesdk"],["Oscillations","https://drive.google.com/file/d/1EloH8Yp-Sl_1vKo_zu9H4Uc8rV6GCAwW/view?usp=drivesdk"],["Waves","https://drive.google.com/file/d/1ndv_aNUZmFFv9SfKDSdgJJ6BQ27louo5/view?usp=drivesdk"],["Sound","https://drive.google.com/file/d/1Xxnhhm6rixGwsPPkXMw61tSVstyhce2a/view?usp=drivesdk"]];
+const CBSE_P11=[["Units and Measurements","https://drive.google.com/file/d/1tKFd5R6JcyX8rmXzayOTmVMxR5ltC7Vs/view?usp=drivesdk"],["Motion in a Straight Line","https://drive.google.com/file/d/1L3Pzi50tNeKQKZvwoppYI3YdELCvdAsb/view?usp=drivesdk"],["Motion in a Plane","https://drive.google.com/file/d/1-LAWNR6kiQ56bzD9xoNG0bX5KFplybkY/view?usp=drivesdk"],["Laws of Motion","https://drive.google.com/file/d/1JNB4Fe8cKSlBdqoQwS4-1dizp6sxF_nw/view?usp=drivesdk"],["Work, Energy and Power","https://drive.google.com/file/d/140jFk2Ml35kOj77hEE-a5hfCn-4M4Tz_/view?usp=drivesdk"],["System of Particles and Rotational Motion","https://drive.google.com/file/d/1ox6USZIsjkmq4gVwP-WqJolqlUsTo5XN/view?usp=drivesdk"],["Gravitation","https://drive.google.com/file/d/1q0KEV1Rutf16ah-AbdaaivnHYpt3ukb6/view?usp=drivesdk"],["Mechanical Properties of Solids","https://drive.google.com/file/d/1TtldgYbXVliFoFGb5BgwfIJkpYlW0bUH/view?usp=drivesdk"],["Mechanical Properties of Fluids","https://drive.google.com/file/d/1k9lIhoZiPPqnASqGIhfdyoXH5AGHL0pC/view?usp=drivesdk"],["Thermal Properties of Matter","https://drive.google.com/file/d/17sAR8TrqZUFPrQG3hQu7LQTaK-qOH14o/view?usp=drivesdk"],["Thermodynamics","https://drive.google.com/file/d/1zGDG5RBgnLpxWctDS8bL1WyR0utvZ5Li/view?usp=drivesdk"],["Kinetic Theory","https://drive.google.com/file/d/1RTesxGuamuMY4X5X6Q8RY5Jfgnfn8nc6/view?usp=drivesdk"],["Oscillations","https://drive.google.com/file/d/1Eil1bvqoUwzBoqkaSPbKVsxGC-QZmyZ3/view?usp=drivesdk"],["Waves","https://drive.google.com/file/d/1sLfJuFcTvulbzwLlsCvrrj0eMRUPn58K/view?usp=drivesdk"]];
+const CHEM_11=[["Some Basic Concepts of Chemistry","https://drive.google.com/file/d/1A757h6jtIA6uiLvZd9O7r72egcr4-evb/view?usp=drivesdk"],["Structure of Atom","https://drive.google.com/file/d/13cbOyr22bpznncI7tKTkIkmd4KhR92Hs/view?usp=drivesdk"],["Classification of Elements and Periodicity in Properties","https://drive.google.com/file/d/1pVz8lWiskY3BoFN1hWCbM0SSPNH-uZKy/view?usp=drivesdk"],["Chemical Bonding and Molecular Structure","https://drive.google.com/file/d/1MSd4rjpDShKE-NyioSvsTBmm6wHfxO9Z/view?usp=drivesdk"],["Chemical Thermodynamics","https://drive.google.com/file/d/1TxdhiuFRTSK9JX_DGhqX8HW4krK_v2PC/view?usp=drivesdk"],["Equilibrium","https://drive.google.com/file/d/1GYJU5Jx4ff-gMceNjCw9DX54xHnlakMv/view?usp=drivesdk"],["Redox Reactions","https://drive.google.com/file/d/10oyxVQzwzaNI-Vuop4LjQKFdiQ9XGygX/view?usp=drivesdk"],["Organic Chemistry: Some Basic Principles and Techniques","https://drive.google.com/file/d/1fqQrZpHbxGzCebBNDe-vDJoBqbtupOGP/view?usp=drivesdk"],["Hydrocarbons","https://drive.google.com/file/d/1e8AiuNib1u2vKQz36f0Odcem_dAHdv2j/view?usp=drivesdk"]];
+const BIO_11=[["The Living World","https://drive.google.com/file/d/1RRnCoA0Ixen11Bo6NIt_dp89vtkwDxnz/view?usp=drivesdk"],["Biological Classification","https://drive.google.com/file/d/1NobGxfmtt4KRtfP-3gAXokClg0_O0TMy/view?usp=drivesdk"],["Plant Kingdom","https://drive.google.com/file/d/1mnaNqTi4_qaeazllTr8I07ETVMvHY5LB/view?usp=drivesdk"],["Morphology of Flowering Plants","https://drive.google.com/file/d/1n03nCC5qchq1O4O-4cFstfKFw-12uWGK/view?usp=drivesdk"],["Anatomy of Flowering Plants","https://drive.google.com/file/d/1Rh2M6QzH7Hgzo0_nWK9JFwqv9KJizlCD/view?usp=drivesdk"],["Cell – The Unit of Life","https://drive.google.com/file/d/1kwsOFwvyLedQ_FPeGmyCjyY-iMe9ezJw/view?usp=drivesdk"],["Biomolecules","https://drive.google.com/file/d/1nzhLYxTOpyIsLRI4SUTD-6iEuUeUxjp0/view?usp=drivesdk"],["Photosynthesis in Higher Plants","https://drive.google.com/file/d/1rTj_wCXj0O1fcgMD7Aha09Z37f_U8pyF/view?usp=drivesdk"],["Respiration in Plants","https://drive.google.com/file/d/1DO024OtSsXgOyO_pwNUyaqt_Y2K9lgsm/view?usp=drivesdk"],["Plant Growth and Development","https://drive.google.com/file/d/124Y1TXUBRwVxbU4u_taQGPXXLBtIngFN/view?usp=drivesdk"],["Transport in Plants","https://drive.google.com/file/d/1g2QjSphPoBuFvNEpBNoHDEIx9Eol9qCR/view?usp=drivesdk"],["Mineral Nutrition","https://drive.google.com/file/d/1gUprG5IletZu9kUuV_yX1EBUcy-O2F_R/view?usp=drivesdk"],["Animal Kingdom","https://drive.google.com/file/d/1q6-Kp0dBlrWawzBznFz3ZhSH9aWeI0iB/view?usp=drivesdk"],["Structural Organisation in Animals","https://drive.google.com/file/d/1jkTdHidWDRLMmsju5TIc_nCSSAVLl2Av/view?usp=drivesdk"],["Cell Cycle and Cell Division","https://drive.google.com/file/d/10jj0l_rl3nNo9s7PMWBCM0Nadv7p7P9m/view?usp=drivesdk"],["Breathing and Exchange of Gases","https://drive.google.com/file/d/1A7-2nSKsxAbDuHLqNcY-DiQlk7THLTPl/view?usp=drivesdk"],["Body Fluids and Circulation","https://drive.google.com/file/d/16kchbuCpW9xatpZoXLZ_b7tUjCWqk4N4/view?usp=drivesdk"],["Excretory Products and Their Elimination","https://drive.google.com/file/d/1zKuG0WqXHBbk_Qu60IXJOitE6PfZxZUi/view?usp=drivesdk"],["Locomotion and Movement","https://drive.google.com/file/d/111RixQWD-SO7I2yOz_XjaO89TmtUYTR6/view?usp=drivesdk"],["Neural Control and Coordination","https://drive.google.com/file/d/1KgCgl5qvZSdnXz63GvWivFSFpttDSryb/view?usp=drivesdk"],["Chemical Coordination and Integration","https://drive.google.com/file/d/1HNr4Ws0GDXn0shT3C4q69KfH1hv0Cfxg/view?usp=drivesdk"]];
+const IT_11=[["Communication Skills – III","https://drive.google.com/file/d/1lt4FQzXx9e0x3NsJvsNjqsI-FOt6u0iY/view?usp=drivesdk"],["Self-Management Skills – III","https://drive.google.com/file/d/145YWdKAWrXqsy4c6TWgMtbXsAMXFMBO_/view?usp=drivesdk"],["ICT Skills – III","https://drive.google.com/file/d/1D-Wd-GOLe1737txkVhEdL0docIHiGCeC/view?usp=drivesdk"],["Entrepreneurial Skills – III","https://drive.google.com/file/d/170sPjQYonrsP_av33e7dDcuGXRc4LhiG/view?usp=drivesdk"],["Green Skills – III","https://drive.google.com/file/d/15DsUwhhcesUreaCFPV6xpB6eVpWi59S4/view?usp=drivesdk"],["Computer Organization","https://drive.google.com/file/d/1_ERGsF2o5yCwuqkemBVzQAkoIfCzzffN/view?usp=drivesdk"],["Networking and Internet","https://drive.google.com/file/d/1IMaKp7Dv-C-RTMlodj2i3FqCgaXstM-N/view?usp=drivesdk"],["Office Automation Tools","https://drive.google.com/file/d/1nT4FTNLiFRmofrgdjhwxZ11KoE4DbqNL/view?usp=drivesdk"],["RDBMS","https://drive.google.com/file/d/1UcUoWLagViaCh-8X8eJza-Woumw4upS0/view?usp=drivesdk"],["Fundamentals of Java","https://drive.google.com/file/d/1O0EpyF9z1BBfOhh8rjbvvJe1lujW21aK/view?usp=drivesdk"]];
+const IT_CHSE=[["Hardware Concepts","https://drive.google.com/file/d/1Nt9dV0PrlMTHEcL_I7ZiHpqSVAoFPMmU/view?usp=drivesdk"],["Software Concepts","https://drive.google.com/file/d/1b5VF97mfvlF02Y9L1nbYMXOM8YGqSRKB/view?usp=drivesdk"],["Open Source Concepts","https://drive.google.com/file/d/1NSKV0DM87iTDlIE2wJ59LSZdRtapMgST/view?usp=drivesdk"],["Programming Using IDE","https://drive.google.com/file/d/1LHxiVN4n58kAuybcjrSEeY-bfGkYPqpj/view?usp=drivesdk"],["Programming Fundamentals","https://drive.google.com/file/d/1KFdWz0ECQyAFncnVlRRki_roOtL--zQy/view?usp=drivesdk"],["Programming Guidelines","https://drive.google.com/file/d/1HUeGhp2J_O4Iv6huPsuibsLJbPz28Vah/view?usp=drivesdk"],["Database Management System","https://drive.google.com/file/d/1QjJFKpmrCGGtFHQN9HrVEjXfj1Hug8Ia/view?usp=drivesdk"],["Introduction to MySQL","https://drive.google.com/file/d/1CwLUYeB5DNkhxaEo9_UE6Nbk_tnEA9M3/view?usp=drivesdk"],["E-Governance","https://drive.google.com/file/d/1R2Vn2yZqks3NJG2GKJvwBGR8sHRNeMGl/view?usp=drivesdk"],["E-Learning","https://drive.google.com/file/d/1pp5G-k6pjeYIHjI_FgHQpK3mGJg1tcRM/view?usp=drivesdk"]];
+const MATH_11=[["Sets","https://drive.google.com/file/d/1-NMawe_ut0OUqdsAwI7Uw4Tq_4Ltx1mA/view?usp=drivesdk"],["Relations and Functions","https://drive.google.com/file/d/1I4nE2PHWMzSwG-VaLmeOc6xkYlVamz-D/view?usp=drivesdk"],["Trigonometric Functions","https://drive.google.com/file/d/1QqxyjA8ywjOL3NR6-ErL45rA4nbLu2xS/view?usp=drivesdk"],["Principle of Mathematical Induction","https://drive.google.com/file/d/1NvlxatGejaLvrhe_nPyqVVg41chTCIlG/view?usp=drivesdk"],["Complex Numbers and Quadratic Equations","https://drive.google.com/file/d/19crTXamKV1vLRqmUTyLMeZNppUozMqdv/view?usp=drivesdk"],["Linear Inequalities","https://drive.google.com/file/d/1pgNa2gkRtOkySnBg2mWiFmSorFu1trgU/view?usp=drivesdk"],["Permutations and Combinations","https://drive.google.com/file/d/1dKu7mvgLw8x4Xiv2X4rLAhwNlkQKmgfM/view?usp=drivesdk"],["Binomial Theorem","https://drive.google.com/file/d/1xrxdX5j4VBFXEPROqwUE3eMBCrRVXhft/view?usp=drivesdk"],["Sequences and Series","https://drive.google.com/file/d/1YNAElN_ghBM6lsDAHhmOVfkWxaq9n1wP/view?usp=drivesdk"],["Straight Lines","https://drive.google.com/file/d/19_qF88JB3C71HEGA8ZzWLVEiWU2ZlExX/view?usp=drivesdk"],["Conic Sections","https://drive.google.com/file/d/1l6i8F9BPAL0rQD8XXIXnU6FDfsDmtEL9/view?usp=drivesdk"],["Introduction to Three Dimensional Geometry","https://drive.google.com/file/d/1dX2EehqwAIhiUTUH_WoISoluM_tJRno4/view?usp=drivesdk"],["Limits and Derivatives","https://drive.google.com/file/d/1F6TwK5NoPDrDIuBV7hQtH-aaP9eH-QWO/view?usp=drivesdk"],["Statistics","https://drive.google.com/file/d/1KCmv3ISFHyn_aOEl-ZOghrgNhhrX_ji6/view?usp=drivesdk"],["Probability","https://drive.google.com/file/d/138vBg5iATCGN3qkrXTok3b069OCP3Ggy/view?usp=drivesdk"],["Mathematical Reasoning","https://drive.google.com/file/d/1AhTQeNUufwwEOtc2c_DDFx1qHA6PHPKM/view?usp=drivesdk"]];
+const PHY12_CHSE=[["Electric Charges and Fields","https://drive.google.com/file/d/1jlFTymomJnzSsnUH7Sux5OOUYZpXKRfh/view?usp=drivesdk"],["Electrostatic Potential and Capacitance","https://drive.google.com/file/d/1d3ppDjLHQxPAUoZ7lWt08Y0s8vdpH7jv/view?usp=drivesdk"],["Current Electricity","https://drive.google.com/file/d/13ckQSEcKyg3gSQ1anLrhWlY70wkVK8eG/view?usp=drivesdk"],["Moving Charges and Magnetism","https://drive.google.com/file/d/1uRvUCTIrbDiEwBXH0t60PeqfHoBb18OI/view?usp=drivesdk"],["Magnetism and Matter","https://drive.google.com/file/d/1seKgtg2Yc_6z2acb_84qwX0hPgKwQkpZ/view?usp=drivesdk"],["Electromagnetic Induction","https://drive.google.com/file/d/1Mb74ZQT31zc6SfHgNu4C6-31xstqUtiK/view?usp=drivesdk"],["Alternating Current","https://drive.google.com/file/d/1uR0srMNPJbyFrHj-Gp4jAOq2YdjbROSc/view?usp=drivesdk"],["Electromagnetic Waves","https://drive.google.com/file/d/1AgNBqgBL3vAP5ZLz5iKMzjlAiAMPsUp0/view?usp=drivesdk"],["Ray Optics and Optical Instruments","https://drive.google.com/file/d/1B7s-Tzk-s17hhVVVEY2DYl6Kmsh7km87/view?usp=drivesdk"],["Wave Optics","https://drive.google.com/file/d/15FdEVwwRJvMClCr-3kQu2CKM30naNUqF/view?usp=drivesdk"],["Dual Nature of Radiation and Matter","https://drive.google.com/file/d/1gEA9bKJYZ22SRKvZOosCGfARK4QUKgWK/view?usp=drivesdk"],["Atoms","https://drive.google.com/file/d/1QAqpzQyLX9S4vFa3tPg54GUFIxssVraI/view?usp=drivesdk"],["Nuclei","https://drive.google.com/file/d/1Cx1l1XuOfxpMhYR-Fy0BMU842BVZC5z2/view?usp=drivesdk"],["Semiconductor Electronics","https://drive.google.com/file/d/1ZA9P9Hfznus873nsWX4D1ExfURAdck64/view?usp=drivesdk"]];
+const PHY12_CBSE=[["Electric Charges and Fields","https://drive.google.com/file/d/1dWtrJWU9vsZqgZKafK8JuTbZXcSAyBfR/view?usp=drivesdk"],["Electrostatic Potential and Capacitance","https://drive.google.com/file/d/1yB6MHJWp7p8ndWtjUr2lRVh3p6uSsu5R/view?usp=drivesdk"],["Current Electricity","https://drive.google.com/file/d/1YpTbOw9oE_w4-o6cS0A3CMB_pGb_qVVE/view?usp=drivesdk"],["Moving Charges and Magnetism","https://drive.google.com/file/d/1gofd4--gntzlyYxuFwHXgxTqJY6W3tmD/view?usp=drivesdk"],["Magnetism and Matter","https://drive.google.com/file/d/1bdOXu4bdqgoZYx30k7n-zt0sFA1GR8Q9/view?usp=drivesdk"],["Electromagnetic Induction","https://drive.google.com/file/d/1LR8jP-jDgnAMDisPtdtnrVQ7Rcq4OvrL/view?usp=drivesdk"],["Alternating Current","https://drive.google.com/file/d/1Opr_6ZJJjIy1g7a21XS3SKeGQLWJZMxZ/view?usp=drivesdk"],["Electromagnetic Waves","https://drive.google.com/file/d/1WUgGC7eVuLz46DC-sZAOjxaW-kpxvBFx/view?usp=drivesdk"],["Ray Optics and Optical Instruments","https://drive.google.com/file/d/1FOrtkhXzuFhST95G4rg3CbHNZkzdDnmu/view?usp=drivesdk"],["Wave Optics","https://drive.google.com/file/d/1JvC1EYSgfmvaAwK1skUV38hBYJ5f_egw/view?usp=drivesdk"],["Dual Nature of Radiation and Matter","https://drive.google.com/file/d/1Jpnq0CsgzTYU8wo1vCWeSd1lw0f_VwVR/view?usp=drivesdk"],["Atoms","https://drive.google.com/file/d/18noPjcEhQrDiT9CcugOSMrFeo4amQQrE/view?usp=drivesdk"],["Nuclei","https://drive.google.com/file/d/1eW4uU-9iHnQH91Th4ISDhCmEJVQ1ewOh/view?usp=drivesdk"],["Semiconductor Electronics: Materials, Devices and Simple Circuits","https://drive.google.com/file/d/1RUGPyI2U4Y_tWC1bmVdlB-iS2Y1gbxnf/view?usp=drivesdk"]];
+const CHEM_12=[["Solutions","https://drive.google.com/file/d/1DjTMSCe3DUY_XJ9Iw6b9Maw1oMsQDiiU/view?usp=drivesdk"],["Electrochemistry","https://drive.google.com/file/d/1HBTxna1SHNLx7f9CAR75pdMOiTD9tPi7/view?usp=drivesdk"],["Chemical Kinetics","https://drive.google.com/file/d/1UNutkt3aij3P5BfdJsQSsB5aTkQOJma_/view?usp=drivesdk"],["The d- and f-Block Elements","https://drive.google.com/file/d/1qBf-wmMC5NK9ZhlKw4GNyl1nf3CKdGrz/view?usp=drivesdk"],["Coordination Compounds","https://drive.google.com/file/d/12gffafsnT084Ou9jrM7oqTzwjcdSyz9q/view?usp=drivesdk"],["Haloalkanes and Haloarenes","https://drive.google.com/file/d/1q-iNGyJ5eBVWWCUH-wLc3C0oMTMkIgoD/view?usp=drivesdk"],["Alcohols, Phenols and Ethers","https://drive.google.com/file/d/1ArekdqhlQUXfcSuxziVIaiN99qKt8bpi/view?usp=drivesdk"],["Aldehydes, Ketones and Carboxylic Acids","https://drive.google.com/file/d/1aK16UZCKpXckgs7_dbTSL357vkIp-mZq/view?usp=drivesdk"],["Amines","https://drive.google.com/file/d/1tTgPaRwxVtnmKMJKBVswXImDBzZyhLB4/view?usp=drivesdk"],["Biomolecules","https://drive.google.com/file/d/1Eh_bI9a1pcwbjjZk_ap-xIrQZ70J-gF5/view?usp=drivesdk"]];
+const BIO_12=[["Sexual Reproduction in Flowering Plants","https://drive.google.com/file/d/1bA5aYXlHaGq2ltK-DcGp1nRjvM-fvf7X/view?usp=drivesdk"],["Human Reproduction","https://drive.google.com/file/d/1lNWfW2KFpOI-1O-olIlEQfBa1x_y7qgp/view?usp=drivesdk"],["Reproductive Health","https://drive.google.com/file/d/1TT7u2KW2Rp685QL8PjXQLJV2o0WfI9Oi/view?usp=drivesdk"],["Principles of Inheritance and Variation","https://drive.google.com/file/d/1jCXkXVytilHxK48sZ2O5q0C5VcPTaSgD/view?usp=drivesdk"],["Molecular Basis of Inheritance","https://drive.google.com/file/d/1om0cZYm3RZM--8x9gwPRpi_k35a3__4o/view?usp=drivesdk"],["Evolution","https://drive.google.com/file/d/1nbtSOfODavIMvgUjiEkno3iBaSAwgyUY/view?usp=drivesdk"],["Human Health and Diseases","https://drive.google.com/file/d/1U3dPnuPSD8wxWluvRdlRR7Gr9smf0vxd/view?usp=drivesdk"],["Microbes in Human Welfare","https://drive.google.com/file/d/1GDFbGTwtqaiyAOyJzLeEuvzIQNXDnsYE/view?usp=drivesdk"],["Biotechnology – Principles and Processes","https://drive.google.com/file/d/1coZ_pnNkIuwUyahYdqOPBFoyiWhxe4o_/view?usp=drivesdk"],["Biotechnology and its Applications","https://drive.google.com/file/d/1ipiuOvEokQASLSA1V8acWvBzGjot5Jpe/view?usp=drivesdk"],["Organisms and Populations","https://drive.google.com/file/d/1WVbNw-8ijCujkgzs36OQ4wG_T_53xkeN/view?usp=drivesdk"],["Ecosystem","https://drive.google.com/file/d/1ia3EIkw-XJ5_o7lE03sc0PetRvaqT6Rx/view?usp=drivesdk"],["Biodiversity and its Conservation","https://drive.google.com/file/d/1ooiKA7gp0uULHUx9s5cmh1nQlHCGPutJ/view?usp=drivesdk"]];
+const MATH_12=[["Relations and Functions","https://drive.google.com/file/d/11gGmEcOCCKxTvqgED1gfOZCmGSEMEN6j/view?usp=drivesdk"],["Inverse Trigonometric Functions","https://drive.google.com/file/d/1tbuRgs5IVfIUo1YxtZrM1ZHOhzyiy2yO/view?usp=drivesdk"],["Matrices","https://drive.google.com/file/d/18mU5bt-flF7jSV0kB0ZFChZTxOmgEBBl/view?usp=drivesdk"],["Determinants","https://drive.google.com/file/d/1j3s0B5znHdqdj4KSbl19CUvggq3Wf03g/view?usp=drivesdk"],["Continuity and Differentiability","https://drive.google.com/file/d/18dQmp7eNWe0WnQWhaDuL5_y2v7d1654M/view?usp=drivesdk"],["Applications of Derivatives","https://drive.google.com/file/d/1jkemdvoj8q4vvr3X2r2PMJmb3JmejXLF/view?usp=drivesdk"],["Integrals","https://drive.google.com/file/d/1b2Ip05I8bWMLDGScJXMUBu2hYYKADeyw/view?usp=drivesdk"],["Applications of Integrals","https://drive.google.com/file/d/1OIjEjUWmjyXJ1FnSxCtCG94OlKsOTf2m/view?usp=drivesdk"],["Differential Equations","https://drive.google.com/file/d/1BojHDdB59MvnWFMGybDjpmeE_QdVVaZ4/view?usp=drivesdk"],["Vector Algebra","https://drive.google.com/file/d/18jQn4akjNd544KSVT-s3mRYPE5_H3lRY/view?usp=drivesdk"],["Three Dimensional Geometry","https://drive.google.com/file/d/1dZdp4PMDCgSfMrRbFghZEny84ZfBqMz4/view?usp=drivesdk"],["Linear Programming","https://drive.google.com/file/d/1E2CFiFdCuhpVl9cIyAAMAYsYHgQrG79S/view?usp=drivesdk"],["Probability","https://drive.google.com/file/d/1c3aWH-HQyRtKLgpKPhkIA06tsQX9feRr/view?usp=drivesdk"]];
+const IT_12_CHSE=[["Digital Literacy","https://drive.google.com/file/d/1iqjXeffjc3cr6iellQ8KEpW5JekaE-yJ/view?usp=drivesdk"],["Database","https://drive.google.com/file/d/14rTOq866Ec33JRqHQcLWNs9f_H-L6O69/view?usp=drivesdk"],["Computer Networks","https://drive.google.com/file/d/1BeF6amySbADnW7NIxSJi-xPngNLm_GQT/view?usp=drivesdk"],["Web Design","https://drive.google.com/file/d/11enC9fcynELIwZVcQ3TTrxmWKvu2yqQp/view?usp=drivesdk"],["Word Processing","https://drive.google.com/file/d/1wvhO9UMpfWAJahAsztS39mvGCPSkQFlP/view?usp=drivesdk"]];
+const IT_12_CBSE=[["Class 12 IT – Complete Notes (All Topics)","https://drive.google.com/file/d/1-mZEFwzau4EltK5W2kUxqbdb-_hNF4BZ/view?usp=drivesdk"]];
+function show(){
+ const r=$("result");
+ if(!cls||sub===""){r.classList.remove("show");return}
+ const n=SUBJ[sub][0],P=cls==="12"?(n==="Physics"?(board==="CHSE Odisha"?PHY12_CHSE:PHY12_CBSE):n==="Chemistry"?CHEM_12:n==="Biology"?BIO_12:n==="Mathematics"?MATH_12:n==="Information Technology"?(board==="CHSE Odisha"?IT_12_CHSE:IT_12_CBSE):null):cls==="11"?(n==="Physics"?(board==="CHSE Odisha"?CHSE_P11:CBSE_P11):n==="Chemistry"?CHEM_11:n==="Biology"?BIO_11:n==="Mathematics"?MATH_11:n==="Information Technology"?(board==="CBSE"?IT_11:IT_CHSE):null):null,live=!!P,list=P||CH[n].map(c=>[c,""]);
+ r.innerHTML=`<h3>${board} · Class ${cls} · ${n}</h3><p>${live?"Tap a chapter to open its notes PDF.":"Notes for this section are coming soon."}</p><div class="chap">${list.map(c=>c[1]?`<a href="${c[1]}" target="_blank" rel="noopener"><i style="font-style:normal">${c[0]}</i><span>PDF ↓</span></a>`:`<a href="#" onclick="return false" style="opacity:.6"><i style="font-style:normal">${c[0]}</i><span>Soon</span></a>`).join("")}</div>`;
+ r.classList.add("show");r.scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+function pick(sel,el){document.querySelectorAll(sel).forEach(e=>e.classList.remove("sel"));el.classList.add("sel")}
+$("boards").onclick=e=>{const b=e.target.closest("[data-board]");if(!b)return;board=b.dataset.board;pick("#boards .opt",b);cls="";renderClasses();show()};
+$("classes").onclick=e=>{const b=e.target.closest("[data-cls]");if(!b)return;if(b.dataset.b){board=b.dataset.b;document.querySelectorAll("#boards .opt").forEach(x=>x.classList.toggle("sel",x.dataset.board===board));cls=b.dataset.cls;renderClasses();document.querySelector(`#classes [data-cls="${cls}"]:not([data-b])`).classList.add("sel")}else{cls=b.dataset.cls;pick("#classes .opt",b)}show()};
+$("subjects").onclick=e=>{const b=e.target.closest(".sub");if(!b)return;sub=b.dataset.i;pick(".sub",b);show()};
+$("q").oninput=e=>{const v=e.target.value.toLowerCase();document.querySelectorAll(".sub").forEach(s=>s.style.display=!v||s.textContent.toLowerCase().includes(v)?"":"none")};
+$("menu").onclick=()=>{const o=$("nav").classList.toggle("open");$("menu").setAttribute("aria-expanded",o)};
+renderClasses();renderSubjects();
+</script>
+</body>
+</html>
